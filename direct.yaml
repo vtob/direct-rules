@@ -20,13 +20,19 @@ payload:
   - cdn.optimizely.com             # 向网站分发 Optimizely A/B 测试脚本和实验配置
   - logx.optimizely.com            # 接收 Optimizely 的实验事件，用于统计访问者参与和转化情况
 
+  # Tutti
+  - +.tutti.sh                     # Tutti 官网及远程连接 WebSocket 服务
+
   # 其他独立主机
+  - account.samsung.com            # 三星账号登录服务
+  - afs.ampaeservices.com          # ampaeservices.com 服务端点，具体用途未核实
   - alerts.home-assistant.io       # 发布 Home Assistant 集成的故障和兼容性公告，供「修复」面板显示
   - api-glb.timekettle.co          # 时空壶（Timekettle）翻译产品的服务接口，具体功能未核实
   - api-production.8-lives-cat.io  # RevenueCat 应用内购与订阅服务的备用 API，供 SDK 在主服务异常时使用
   - apis.mindlinker.com            # 迈聆（MindLinker）远程会议与协作服务的 API，具体功能未核实
   - cdn.woccloud.org               # WocCloud 网络加速服务的入口，访问首页会跳转到官网 woccloud.net
   - client.relay.crisp.chat        # Crisp 网页客服聊天框通过 WebSocket 收发实时消息
+  - config.immersivetranslate.com  # 沉浸式翻译配置服务
   - dlabel.ctaiot.com              # DLabel 云标签软件的服务主机，产品用于编辑和打印标签，接口功能未核实
   - dugwd.cc                       # 用途未核实，尚未确认对应的产品或服务
   - featureassets.org              # Statsig SDK 从此获取功能开关和实验配置
@@ -37,7 +43,9 @@ payload:
   - obsproject.com                 # OBS Studio 官网，提供录屏和直播软件的下载、文档与支持
   - prodregistryv2.org             # 接收 Statsig SDK 上报的事件日志，用于功能和实验分析
   - releases.obsidian.md           # Obsidian 客户端检查抢先体验版更新时使用的发布服务器
+  - sb.scorecardresearch.com       # ScorecardResearch 访问统计
+  - seller.samsungapps.com         # 三星应用商店卖家中心
   - smtp.gmail.com                 # Gmail 的 SMTP 发件服务器，供邮件客户端发送邮件
   - typeless-static.com            # 分发 Typeless 语音输入产品的静态资源，如官网图标和图片
   - ufo.zkclouds.com               # 熵基科技关联域名，该主机的具体业务用途未核实
-  - ws.tutti.sh                    # Tutti 移动远程连接使用的 WebSocket 服务，用于接收实时连接事件
+  - us.i.posthog.com               # PostHog 美国区事件接收服务
