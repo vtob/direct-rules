@@ -1,0 +1,50 @@
+# Mihomo 分流配置片段，使用时需已有「🚀 代理选择」策略组
+# direct.yaml 只提供域名，匹配后的动作和优先级由下方 rules 指定
+rule-providers:
+  direct-rules:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/vtob/direct-rules/master/direct.yaml
+    path: ./ruleset/direct-rules.yaml
+    interval: 86400
+
+# 按顺序匹配，前两条保留订阅服务直连和境外 UDP 443 拦截
+rules:
+  - DOMAIN,enterprise.morefish.uk,DIRECT
+  - AND,((NETWORK,udp),(DST-PORT,443),(NOT,((OR,((GEOSITE,cn),(GEOIP,cn,no-resolve)))))),REJECT
+  # Morefish 规则页中启用的 32 条策略
+  - GEOSITE,category-ads-all,REJECT
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOSITE,apple,DIRECT
+  - GEOSITE,tencent,DIRECT
+  - GEOSITE,bytedance,DIRECT
+  - GEOSITE,github-copilot,DIRECT
+  - GEOSITE,github,🚀 代理选择
+  - GEOSITE,microsoft,DIRECT
+  - GEOSITE,openai,🚀 代理选择
+  - GEOSITE,anthropic,🚀 代理选择
+  - DOMAIN-SUFFIX,kdgalaxy.com,DIRECT
+  - GEOSITE,figma,DIRECT
+  - GEOSITE,google-cn,DIRECT
+  - GEOSITE,steam@cn,DIRECT
+  - GEOSITE,ubiquiti,DIRECT
+  - GEOSITE,nvidia,DIRECT
+  - GEOSITE,jetbrains,DIRECT
+  - GEOSITE,intel,DIRECT
+  - GEOSITE,digicert,DIRECT
+  - GEOSITE,letsencrypt,DIRECT
+  - GEOSITE,typekit,DIRECT
+  - DOMAIN-SUFFIX,behance.net,🚀 代理选择
+  - GEOSITE,adobe,DIRECT
+  - GEOSITE,fastly,DIRECT
+  - GEOSITE,apple-intelligence,DIRECT
+  - GEOSITE,cloudflare,DIRECT
+  - GEOSITE,cn,DIRECT
+  - RULE-SET,direct-rules,DIRECT
+  - GEOSITE,geolocation-!cn,🚀 代理选择
+  - OR,((PROCESS-NAME,WeChat),(PROCESS-NAME,Weixin),(PROCESS-NAME,WeChat.exe),(PROCESS-NAME,Weixin.exe),(PROCESS-NAME,com.tencent.mm)),DIRECT
+  - GEOIP,cn,DIRECT
+  # 未命中以上规则时使用代理选择组
+  - MATCH,🚀 代理选择
