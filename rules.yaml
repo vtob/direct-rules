@@ -41,6 +41,7 @@ rules:
   - GEOSITE,fastly,DIRECT
   - GEOSITE,apple-intelligence,DIRECT
   - GEOSITE,cloudflare,DIRECT
+  - DOMAIN-SUFFIX,lovart.ai,🚀 代理选择
   - GEOSITE,cn,DIRECT
   - RULE-SET,direct-rules,DIRECT
   - GEOSITE,geolocation-!cn,🚀 代理选择
