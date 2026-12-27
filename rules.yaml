@@ -9,9 +9,16 @@ rule-providers:
     path: ./ruleset/direct-rules.yaml
     interval: 86400
 
-# 按顺序匹配，前两条保留订阅服务直连和境外 UDP 443 拦截
+# 按顺序匹配，订阅服务直连，Google 登录和下载域名优先于境外 UDP 443 拦截
 rules:
   - DOMAIN,enterprise.morefish.uk,DIRECT
+  - DOMAIN,accounts.google.com,🚀 代理选择
+  - DOMAIN,www.google.com,🚀 代理选择
+  - DOMAIN,play-fe.googleapis.com,🚀 代理选择
+  - DOMAIN,android.clients.google.com,🚀 代理选择
+  - DOMAIN,services.googleapis.cn,🚀 代理选择
+  - DOMAIN,redirector.gvt1.com,🚀 代理选择
+  - DOMAIN,dl.google.com,🚀 代理选择
   - AND,((NETWORK,udp),(DST-PORT,443),(NOT,((OR,((GEOSITE,cn),(GEOIP,cn,no-resolve)))))),REJECT
   # Morefish 规则页中启用的 32 条策略
   - GEOSITE,category-ads-all,REJECT
