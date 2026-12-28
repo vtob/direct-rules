@@ -15,6 +15,7 @@ rules:
   - DOMAIN,accounts.google.com,🚀 代理选择
   - DOMAIN,play-fe.googleapis.com,🚀 代理选择
   - DOMAIN,android.clients.google.com,🚀 代理选择
+  - DOMAIN,services.googleapis.cn,🚀 代理选择
   - AND,((NETWORK,udp),(DST-PORT,443),(NOT,((OR,((GEOSITE,cn),(GEOIP,cn,no-resolve)))))),REJECT
   # Morefish 规则页中启用的 32 条策略
   - GEOSITE,category-ads-all,REJECT
